@@ -37,6 +37,10 @@ type ScheduleOverrides = {
   retail?: string;
   housing?: string;
   fomc?: string;
+  trade?: {
+    date: string;
+    period: string;
+  };
 };
 
 // 米政府・連銀（BEA / BLS / Census / FRB）公式確定公表スケジュール
@@ -70,13 +74,19 @@ const OFFICIAL_SCHEDULE_OVERRIDES: Record<string, ScheduleOverrides> = {
     nfp: '2026-12-04',    // 11月分雇用統計 (BLS公式: 12/4 22:30 JST)
     fomc: '2026-12-09',   // 12/8-9会合 (FRB公式: 日本時間12/10 04:00 JST / SEPドットチャートあり)
     cpi: '2026-12-10',    // 11月分CPI (BLS公式: 12/10 22:30 JST)
-    ppi: '2026-12-11',    // 11月分PPI
+    ppi: '2026-12-15',    // 11月分PPI (BLS公式: 12/15 22:30 JST)
+    retail: '2026-12-16', // 11月分小売売上高 (Census公式: 12/16 22:30 JST)
     housing: '2026-12-17', // 11月分住宅着工・建設許可 (Census公式)
-    gdp: '2026-12-22',    // Q3 GDP確定値
-    pce: '2026-12-23'     // 11月分PCE (クリスマス前倒し)
+    gdp: '2026-12-23',    // Q3 GDP確定値 (BEA公式: 12/23 22:30 JST)
+    pce: '2026-12-23',    // 11月分PCE (BEA公式: 12/23 22:30 JST)
+    trade: { date: '2026-12-08', period: '10月分' } // BEA/Census公式: 12/8 22:30 JST
   },
   '2027-01': {
-    housing: '2027-01-20' // 12月分住宅着工・建設許可 (Census公式)
+    housing: '2027-01-20', // 12月分住宅着工・建設許可 (Census公式)
+    trade: { date: '2027-01-07', period: '11月分' }
+  },
+  '2027-02': {
+    trade: { date: '2027-02-04', period: '12月分' }
   }
 };
 
@@ -255,7 +265,21 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       period: `${prevMonthNum}月分`
     });
 
-    // 7. 住宅着工・建設許可 (Census公式 米国8:30 AM)
+    // 7. 米貿易収支 (BEA / Census公式 米国8:30 AM)
+    if (overrides.trade) {
+      events.push({
+        id: `trade-${y}-${m}`,
+        title: '米貿易収支（財・サービス）',
+        category: 'growth',
+        impact: 'High',
+        date: overrides.trade.date,
+        timeJST: getJstTimeForUs830(overrides.trade.date),
+        description: '輸出額と輸入額の差を示し、米国の外需と内需の動きを確認する統計。',
+        period: overrides.trade.period
+      });
+    }
+
+    // 8. 住宅着工・建設許可 (Census公式 米国8:30 AM)
     // 同じ「New Residential Construction」公表に含まれるため、別カードへ重複させない。
     if (overrides.housing) {
       events.push({
@@ -270,7 +294,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       });
     }
 
-    // 8. 実質GDP (BEA公式スケジュールまたは最終木曜 米国8:30 AM)
+    // 9. 実質GDP (BEA公式スケジュールまたは最終木曜 米国8:30 AM)
     let gdpDateStr = overrides.gdp;
     if (!gdpDateStr) {
       const gdpDate = new Date(y, m + 1, 0); // 月末日
@@ -291,7 +315,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       period: quarterStr
     });
 
-    // 9. PCEデフレーター (BEA公式スケジュール: 米国8:30 AM)
+    // 10. PCEデフレーター (BEA公式スケジュール: 米国8:30 AM)
     let pceDateStr = overrides.pce;
     if (!pceDateStr) {
       if (monthNum % 3 === 1) {
@@ -315,7 +339,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       period: `${prevMonthNum}月分`
     });
 
-    // 10. FOMC政策金利発表 (2026年FRB公式年間スケジュール)
+    // 11. FOMC政策金利発表 (2026年FRB公式年間スケジュール)
     let fomcDateStr = overrides.fomc;
     const fomcSchedule2026: Record<number, number> = {
       0: 28, // 1月28日
@@ -347,7 +371,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       });
     }
 
-    // 11. FOMC議事要旨 (FRB公式 米国14:00 ET)
+    // 12. FOMC議事要旨 (FRB公式 米国14:00 ET)
     for (const minutes of FOMC_MINUTES_RELEASES_2026) {
       if (!minutes.releaseDateUs.startsWith(ymKey)) continue;
       events.push({
@@ -362,7 +386,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       });
     }
 
-    // 12. ミシガン大学消費者態度指数 (第2金曜 米国10:00 AM)
+    // 13. ミシガン大学消費者態度指数 (第2金曜 米国10:00 AM)
     const michDate = new Date(y, m, 8);
     while (michDate.getDay() !== 5) {
       michDate.setDate(michDate.getDate() + 1);

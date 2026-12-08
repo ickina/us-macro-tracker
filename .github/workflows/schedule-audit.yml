@@ -1,0 +1,30 @@
+name: Weekly Official Schedule Audit
+
+on:
+  schedule:
+    # 毎週月曜 日本時間 09:30（UTC 00:30）
+    - cron: '30 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Compare App Schedule With Official Calendars
+        run: npm run audit:schedule

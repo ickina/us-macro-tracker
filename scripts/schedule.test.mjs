@@ -47,3 +47,28 @@ test('converts FOMC policy announcements and later minutes to Japanese dates', (
   assert.equal(minutes.date, '2026-12-31');
   assert.equal(minutes.timeJST, '04:00');
 });
+
+test('matches the audited December inflation, consumption, trade, and GDP releases', () => {
+  const trade = eventById('trade-2026-11');
+  const ppi = eventById('ppi-2026-11');
+  const retail = eventById('retail-2026-11');
+  const gdp = eventById('gdp-2026-11');
+
+  assert.ok(trade);
+  assert.ok(ppi);
+  assert.ok(retail);
+  assert.ok(gdp);
+
+  assert.equal(trade.date, '2026-12-08');
+  assert.equal(trade.timeJST, '22:30');
+  assert.equal(trade.period, '10月分');
+  assert.equal(trade.impact, 'High');
+  assert.match(trade.title, /米貿易収支/);
+
+  assert.equal(ppi.date, '2026-12-15');
+  assert.equal(ppi.timeJST, '22:30');
+  assert.equal(retail.date, '2026-12-16');
+  assert.equal(retail.timeJST, '22:30');
+  assert.equal(gdp.date, '2026-12-23');
+  assert.equal(gdp.timeJST, '22:30');
+});

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "fetch-data": "node scripts/fetch-macro-data.mjs",
+    "audit:schedule": "node scripts/audit-official-schedule.mjs",
     "test:stories": "node --test scripts/attention-stories.test.mjs",
     "test:schedule": "node --test scripts/schedule.test.mjs",
     "test:markets": "node --test scripts/market-chart-deck.test.mjs",
