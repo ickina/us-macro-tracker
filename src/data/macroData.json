@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T04:49:12.800Z",
+  "updatedAt": "2026-12-10T10:56:20.839Z",
   "indicators": {
     "DEXJPUS": {
       "seriesId": "DEXJPUS",
@@ -35970,25 +35970,9 @@
   "news": [
     {
       "id": "cnbc-market-0",
-      "date": "2026-12-10",
-      "title": "【NY市場速報】Nvidia は、第 10 四半期遅れで、SEC、司法省、商務省が Megaspeed などに関連する問題を調査していると発表",
-      "summary": "事情に詳しい関係者によると、NVIDIAの財務チームは提出期限に間に合うよう徹夜で作業していたという。",
-      "points": [
-        "【原油価格動向】地政学リスクや需給バランスの変化を受けたエネルギー価格の急変動",
-        "【インフレへの影響】ガソリン・物流コスト上昇に伴う物価粘着性と金融引き締め懸念",
-        "【株式市場への波及】エネルギー株と一般消費財・ハイテク株の間での資金シフト"
-      ],
-      "source": "CNBC US Market",
-      "category": "growth",
-      "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/10/us-iran-war-trump-hormuz.html",
-      "badge": "原油・エネルギー"
-    },
-    {
-      "id": "cnbc-market-1",
-      "date": "2026-12-10",
-      "title": "【NY市場速報】FRBの金利決定とウォーシュ氏の記者会見から得た5つの重要なポイントは次のとおりです。",
-      "summary": "FRBは水曜日、4分の1ポイントの利上げを実施した。",
+      "date": "2026-12-09",
+      "title": "【NY市場速報】注目されているＣＰＩインフレ報告は木曜日に発表される。",
+      "summary": "月次の消費者物価指数は、総合的には0.1％の低下を示すと予想されている。",
       "points": [
         "【長期金利の反応】米国債利回りの高止まりと為替相場（ドル高・ドル安）への直接的影響",
         "【FRB政策見通し】経済指標を受けた金融政策（利下げ・利上げ）の市場織り込み",
@@ -35997,14 +35981,14 @@
       "source": "CNBC US Market",
       "category": "inflation",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/10/nvidia-huang-pay-cut.html",
+      "link": "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html",
       "badge": "金利・インフレ"
     },
     {
-      "id": "cnbc-market-2",
-      "date": "2026-12-09",
-      "title": "【NY市場速報】トランプ大統領の側近ナタリー・ハープ氏がFRB理事らに利下げを要求する電子メールを送った",
-      "summary": "金利に関するトランプ大統領の見解を伝えるナタリー・ハープ氏のFRB理事らへの電子メールは、大統領が中央銀行に影響を与えようとする取り組みをエスカレートさせていることを示している。",
+      "id": "cnbc-market-1",
+      "date": "2026-12-10",
+      "title": "【NY市場速報】アサシン クリードのメーカーであるユービーアイソフトは、テンセントが債務の借り換えを支援すると約束したため、18％急騰した",
+      "summary": "アサシン クリードのメーカーであるユービーアイソフトは、中国のテクノロジー大手テンセントが同社の債務の借り換えを支援すると約束したことを受けて急騰した。",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -36013,7 +35997,23 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/09/cramer-the-feds-rate-hikes-are-worth-the-short-term-pain-heres-why.html",
+      "link": "https://www.cnbc.com/2026/12/10/amazon-nyc-delivery-protection-act-vote.html",
+      "badge": "AIテック動向"
+    },
+    {
+      "id": "cnbc-market-2",
+      "date": "2026-12-09",
+      "title": "【NY市場速報】AI チップの売上が 245% 急増する中、ブロードコムが収益を上回り、強力なガイダンスを発表",
+      "summary": "AIの発展への懸念が長期にわたる下落を引き起こし続ける中、ブロードコムの決算報告が発表された。",
+      "points": [
+        "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
+        "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
+        "【市場の反応】半導体・ハイテク大手銘柄ごとの株価ボラティリティと業績選別"
+      ],
+      "source": "CNBC US Market",
+      "category": "growth",
+      "impact": "High",
+      "link": "https://www.cnbc.com/2026/12/09/kevin-warsh-isnt-riding-to-wall-streets-rescue-or-doing-trump-any-favors.html",
       "badge": "AIテック動向"
     },
     {
