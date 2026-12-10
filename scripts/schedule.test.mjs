@@ -15,7 +15,20 @@ async function loadScheduleModule() {
   return import(`data:text/javascript;base64,${Buffer.from(javascript).toString('base64')}`);
 }
 
+async function loadScheduleDisplayModule() {
+  const source = await readFile(new URL('../src/lib/schedule-display.ts', import.meta.url), 'utf8');
+  const javascript = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.ES2022,
+      target: ts.ScriptTarget.ES2022,
+      verbatimModuleSyntax: false,
+    },
+  }).outputText;
+  return import(`data:text/javascript;base64,${Buffer.from(javascript).toString('base64')}`);
+}
+
 const { generateUpcomingEvents } = await loadScheduleModule();
+const { getScheduleTiming, sortScheduleEventsForDisplay } = await loadScheduleDisplayModule();
 const events = generateUpcomingEvents(new Date(2026, 10, 18, 12));
 const eventById = (id) => events.find(event => event.id === id);
 
@@ -71,4 +84,21 @@ test('matches the audited December inflation, consumption, trade, and GDP releas
   assert.equal(retail.timeJST, '22:30');
   assert.equal(gdp.date, '2026-12-23');
   assert.equal(gdp.timeJST, '22:30');
+});
+
+test('marks elapsed same-day releases as completed and keeps upcoming releases first', () => {
+  const decision = eventById('fomc-2026-11');
+  const cpi = eventById('cpi-2026-11');
+  const michigan = eventById('mich-2026-11');
+  const now = new Date('2026-12-10T16:46:00+09:00');
+
+  assert.ok(decision);
+  assert.ok(cpi);
+  assert.ok(michigan);
+  assert.equal(getScheduleTiming(decision, now).timing, 'completed');
+  assert.equal(getScheduleTiming(cpi, now).timing, 'today');
+  assert.equal(getScheduleTiming(michigan, now).timing, 'tomorrow');
+
+  const sorted = sortScheduleEventsForDisplay([decision, cpi, michigan], now);
+  assert.deepEqual(sorted.map(event => event.id), [cpi.id, decision.id, michigan.id]);
 });

@@ -1,8 +1,9 @@
 'use client';
 
-import { X, Calendar as CalIcon, Clock, AlertTriangle, Flame, Users, Building2, TrendingUp, Sparkles, Filter } from 'lucide-react';
+import { X, Calendar as CalIcon, Clock, Flame, Users, Building2, Sparkles } from 'lucide-react';
 import { useEffect, useState, useMemo } from 'react';
-import { generateUpcomingEvents, EconomicEvent } from '@/lib/schedule';
+import { generateUpcomingEvents, type EconomicEvent } from '@/lib/schedule';
+import { getScheduleTiming, sortScheduleEventsForDisplay } from '@/lib/schedule-display';
 
 interface Props {
   isOpen: boolean;
@@ -13,23 +14,17 @@ type ScheduleFilter = 'upcoming' | 'all' | 'policy' | 'inflation' | 'employment'
 
 export function ScheduleModal({ isOpen, onClose }: Props) {
   const [filter, setFilter] = useState<ScheduleFilter>('upcoming');
-  const [events, setEvents] = useState<EconomicEvent[]>([]);
-
-  const [todayStr, setTodayStr] = useState<string>(() => {
-    const now = new Date();
-    const pad = (n: number) => n.toString().padStart(2, '0');
-    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-  });
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const events = useMemo(() => generateUpcomingEvents(new Date(nowMs)), [nowMs]);
 
   useEffect(() => {
-    if (isOpen) {
-      const now = new Date();
-      const pad = (n: number) => n.toString().padStart(2, '0');
-      const currentToday = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-      setTodayStr(currentToday);
-      const allEvents = generateUpcomingEvents(now);
-      setEvents(allEvents);
-    }
+    if (!isOpen) return;
+    const initialRefresh = window.setTimeout(() => setNowMs(Date.now()), 0);
+    const timer = window.setInterval(() => setNowMs(Date.now()), 60_000);
+    return () => {
+      window.clearTimeout(initialRefresh);
+      window.clearInterval(timer);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -45,41 +40,36 @@ export function ScheduleModal({ isOpen, onClose }: Props) {
     };
   }, [isOpen, onClose]);
 
-  // カウントダウン計算関数 (ローカル年月日単位で正確に計算)
-  const getCountdownLabel = (eventDateStr: string) => {
-    const [tY, tM, tD] = todayStr.split('-').map(Number);
-    const [eY, eM, eD] = eventDateStr.split('-').map(Number);
-    const dToday = new Date(tY, tM - 1, tD);
-    const dEvent = new Date(eY, eM - 1, eD);
-    const diffDays = Math.round((dEvent.getTime() - dToday.getTime()) / (1000 * 60 * 60 * 24));
+  // 日本時間の発表時刻を過ぎた予定は、同じ日のうちでも「発表済み」へ切り替える。
+  const getCountdownLabel = (event: EconomicEvent) => {
+    const { timing, daysUntil } = getScheduleTiming(event, new Date(nowMs));
 
-    if (diffDays === 0) return { text: '本日発表！', color: 'bg-red-700 text-white font-bold animate-pulse shadow-lg shadow-red-500/20' };
-    if (diffDays === 1) return { text: '明日発表', color: 'bg-amber-500/20 text-warning border border-amber-500/30 font-semibold' };
-    if (diffDays > 1 && diffDays <= 7) return { text: `あと ${diffDays} 日`, color: 'bg-blue-500/20 text-accent border border-blue-500/30' };
-    if (diffDays > 7) return { text: `あと ${diffDays} 日`, color: 'bg-raised text-muted' };
-    return { text: '発表済み', color: 'bg-raised/40 text-muted' };
+    if (timing === 'today') return { text: '本日発表！', color: 'bg-red-700 text-white font-bold animate-pulse shadow-lg shadow-red-500/20' };
+    if (timing === 'completed') return { text: '発表済み', color: 'bg-raised/70 text-muted border border-divider/60 font-semibold' };
+    if (timing === 'tomorrow') return { text: '明日発表', color: 'bg-amber-500/20 text-warning border border-amber-500/30 font-semibold' };
+    if (daysUntil <= 7) return { text: `あと ${daysUntil} 日`, color: 'bg-blue-500/20 text-accent border border-blue-500/30' };
+    return { text: `あと ${daysUntil} 日`, color: 'bg-raised text-muted' };
   };
 
   // フィルタリング処理
   const filteredEvents = useMemo(() => {
-    const [tY, tM, tD] = todayStr.split('-').map(Number);
-    const dToday = new Date(tY, tM - 1, tD);
-
-    return events.filter(e => {
-      const [eY, eM, eD] = e.date.split('-').map(Number);
-      const dEvent = new Date(eY, eM - 1, eD);
-      const diffDays = Math.round((dEvent.getTime() - dToday.getTime()) / (1000 * 60 * 60 * 24));
+    const now = new Date(nowMs);
+    const visibleEvents = events.filter(e => {
+      const { daysUntil } = getScheduleTiming(e, now);
 
       if (filter === 'upcoming') {
-        // 今日から21日以内の未来イベント（今日を含む、過去は除外）
-        return diffDays >= 0 && diffDays <= 21;
+        // 今日の発表済みを残しつつ、翌日以降は直近一覧から外す。
+        return daysUntil >= 0 && daysUntil <= 21;
       }
       if (filter === 'policy') return e.category === 'policy';
       if (filter === 'inflation') return e.category === 'inflation';
       if (filter === 'employment') return e.category === 'employment';
       return true; // 'all'
     });
-  }, [events, filter, todayStr]);
+
+    // 同じ日では、これから発表される予定を発表済みより先に見せる。
+    return sortScheduleEventsForDisplay(visibleEvents, now);
+  }, [events, filter, nowMs]);
 
   if (!isOpen) return null;
 
@@ -186,7 +176,7 @@ export function ScheduleModal({ isOpen, onClose }: Props) {
             </div>
           ) : (
             filteredEvents.map((ev) => {
-              const countdown = getCountdownLabel(ev.date);
+              const countdown = getCountdownLabel(ev);
               const isCritical = ev.impact === 'Critical';
 
               return (
