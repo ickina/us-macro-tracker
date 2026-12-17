@@ -102,3 +102,30 @@ test('marks elapsed same-day releases as completed and keeps upcoming releases f
   const sorted = sortScheduleEventsForDisplay([decision, cpi, michigan], now);
   assert.deepEqual(sorted.map(event => event.id), [cpi.id, decision.id, michigan.id]);
 });
+
+test('adds the Philadelphia Fed survey and one combined weekly claims card', () => {
+  const decemberEvents = generateUpcomingEvents(new Date(2026, 11, 17, 12));
+  const phillyFed = decemberEvents.find(event => event.id === 'philly-fed-2026-11');
+  const claims = decemberEvents.find(event => event.id === 'weekly-claims-2026-12-17');
+  const decemberClaims = decemberEvents.filter(event => event.id.startsWith('weekly-claims-2026-12-'));
+
+  assert.ok(phillyFed);
+  assert.ok(claims);
+  assert.equal(phillyFed.date, '2026-12-17');
+  assert.equal(phillyFed.timeJST, '22:30');
+  assert.equal(phillyFed.impact, 'High');
+  assert.equal(claims.date, '2026-12-17');
+  assert.equal(claims.timeJST, '22:30');
+  assert.equal(claims.category, 'employment');
+  assert.match(claims.title, /新規・継続/);
+  assert.equal(decemberClaims.length, 5);
+});
+
+test('moves the Thanksgiving-week claims release to Wednesday', () => {
+  const thanksgivingClaims = eventById('weekly-claims-2026-11-25');
+  const thanksgivingThursday = eventById('weekly-claims-2026-11-26');
+
+  assert.ok(thanksgivingClaims);
+  assert.equal(thanksgivingClaims.timeJST, '22:30');
+  assert.equal(thanksgivingThursday, undefined);
+});

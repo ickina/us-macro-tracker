@@ -37,6 +37,8 @@ type ScheduleOverrides = {
   retail?: string;
   housing?: string;
   fomc?: string;
+  phillyFed?: string;
+  weeklyClaims?: string[];
   trade?: {
     date: string;
     period: string;
@@ -67,6 +69,8 @@ const OFFICIAL_SCHEDULE_OVERRIDES: Record<string, ScheduleOverrides> = {
     ppi: '2026-11-11',    // 10月分PPI (BLS公式: 11/11 22:30 JST)
     retail: '2026-11-17', // 10月分小売売上高 (22:30 JST)
     housing: '2026-11-18', // 10月分住宅着工・建設許可 (Census公式: 11/18 22:30 JST)
+    phillyFed: '2026-11-19', // 11月分フィラデルフィア連銀製造業景気指数
+    weeklyClaims: ['2026-11-05', '2026-11-12', '2026-11-19', '2026-11-25'], // 感謝祭週は水曜公表
     gdp: '2026-11-25',    // Q3 GDP改定値 (BEA公式: 11/25 22:30 JST 感謝祭前倒し)
     pce: '2026-11-25'     // 10月分PCEデフレーター (BEA公式: 11/25 22:30 JST 感謝祭前倒し)
   },
@@ -77,15 +81,21 @@ const OFFICIAL_SCHEDULE_OVERRIDES: Record<string, ScheduleOverrides> = {
     ppi: '2026-12-15',    // 11月分PPI (BLS公式: 12/15 22:30 JST)
     retail: '2026-12-16', // 11月分小売売上高 (Census公式: 12/16 22:30 JST)
     housing: '2026-12-17', // 11月分住宅着工・建設許可 (Census公式)
+    phillyFed: '2026-12-17', // 12月分フィラデルフィア連銀製造業景気指数
+    weeklyClaims: ['2026-12-03', '2026-12-10', '2026-12-17', '2026-12-24', '2026-12-31'],
     gdp: '2026-12-23',    // Q3 GDP確定値 (BEA公式: 12/23 22:30 JST)
     pce: '2026-12-23',    // 11月分PCE (BEA公式: 12/23 22:30 JST)
     trade: { date: '2026-12-08', period: '10月分' } // BEA/Census公式: 12/8 22:30 JST
   },
   '2027-01': {
     housing: '2027-01-20', // 12月分住宅着工・建設許可 (Census公式)
+    phillyFed: '2027-01-21',
+    weeklyClaims: ['2027-01-07', '2027-01-14', '2027-01-21', '2027-01-28'],
     trade: { date: '2027-01-07', period: '11月分' }
   },
   '2027-02': {
+    phillyFed: '2027-02-18',
+    weeklyClaims: ['2027-02-04', '2027-02-11', '2027-02-18', '2027-02-25'],
     trade: { date: '2027-02-04', period: '12月分' }
   }
 };
@@ -130,6 +140,22 @@ function getJstTimeForFomc(dateStr: string): string {
   const statementTime = getJstTimeForUs1400(dateStr);
   const pressConferenceTime = isUsDaylightSavingTime(dateStr) ? '03:30' : '04:30';
   return `${statementTime} (会見 ${pressConferenceTime})`;
+}
+
+function getWeekdayDatesInMonth(year: number, month: number, weekday: number): string[] {
+  const dates: string[] = [];
+  const pad = (value: number) => value.toString().padStart(2, '0');
+  const date = new Date(year, month, 1);
+  while (date.getDay() !== weekday) date.setDate(date.getDate() + 1);
+  while (date.getMonth() === month) {
+    dates.push(`${year}-${pad(month + 1)}-${pad(date.getDate())}`);
+    date.setDate(date.getDate() + 7);
+  }
+  return dates;
+}
+
+function getThirdThursday(year: number, month: number): string {
+  return getWeekdayDatesInMonth(year, month, 4)[2];
 }
 
 // 毎月の定例発表ルールに基づき、指定された年月以降のイベントを自動生成する
@@ -265,7 +291,36 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       period: `${prevMonthNum}月分`
     });
 
-    // 7. 米貿易収支 (BEA / Census公式 米国8:30 AM)
+    // 7. フィラデルフィア連銀製造業景気指数 (原則第3木曜 米国8:30 AM)
+    const phillyFedDate = overrides.phillyFed || getThirdThursday(y, m);
+    events.push({
+      id: `philly-fed-${y}-${m}`,
+      title: 'フィラデルフィア連銀製造業景気指数',
+      category: 'growth',
+      impact: 'High',
+      date: phillyFedDate,
+      timeJST: getJstTimeForUs830(phillyFedDate),
+      description: '米東部の製造業企業への調査。受注・雇用などから製造業の変化を早めに確認する指標。',
+      period: `${monthNum}月分`
+    });
+
+    // 8. 米失業保険申請件数 (原則毎週木曜 米国8:30 AM)
+    // 同じ週次報告に含まれる新規申請と継続受給者数を、一つのカードへまとめる。
+    const weeklyClaimsDates = overrides.weeklyClaims || getWeekdayDatesInMonth(y, m, 4);
+    for (const claimsDate of weeklyClaimsDates) {
+      events.push({
+        id: `weekly-claims-${claimsDate}`,
+        title: '米失業保険申請件数（新規・継続）',
+        category: 'employment',
+        impact: 'High',
+        date: claimsDate,
+        timeJST: getJstTimeForUs830(claimsDate),
+        description: '新たな申請件数と受給を続ける人数から、雇用の変化を毎週確認する統計。',
+        period: '週次'
+      });
+    }
+
+    // 9. 米貿易収支 (BEA / Census公式 米国8:30 AM)
     if (overrides.trade) {
       events.push({
         id: `trade-${y}-${m}`,
@@ -279,7 +334,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       });
     }
 
-    // 8. 住宅着工・建設許可 (Census公式 米国8:30 AM)
+    // 10. 住宅着工・建設許可 (Census公式 米国8:30 AM)
     // 同じ「New Residential Construction」公表に含まれるため、別カードへ重複させない。
     if (overrides.housing) {
       events.push({
@@ -294,7 +349,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       });
     }
 
-    // 9. 実質GDP (BEA公式スケジュールまたは最終木曜 米国8:30 AM)
+    // 11. 実質GDP (BEA公式スケジュールまたは最終木曜 米国8:30 AM)
     let gdpDateStr = overrides.gdp;
     if (!gdpDateStr) {
       const gdpDate = new Date(y, m + 1, 0); // 月末日
@@ -315,7 +370,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       period: quarterStr
     });
 
-    // 10. PCEデフレーター (BEA公式スケジュール: 米国8:30 AM)
+    // 12. PCEデフレーター (BEA公式スケジュール: 米国8:30 AM)
     let pceDateStr = overrides.pce;
     if (!pceDateStr) {
       if (monthNum % 3 === 1) {
@@ -339,7 +394,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       period: `${prevMonthNum}月分`
     });
 
-    // 11. FOMC政策金利発表 (2026年FRB公式年間スケジュール)
+    // 13. FOMC政策金利発表 (2026年FRB公式年間スケジュール)
     let fomcDateStr = overrides.fomc;
     const fomcSchedule2026: Record<number, number> = {
       0: 28, // 1月28日
@@ -371,7 +426,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       });
     }
 
-    // 12. FOMC議事要旨 (FRB公式 米国14:00 ET)
+    // 14. FOMC議事要旨 (FRB公式 米国14:00 ET)
     for (const minutes of FOMC_MINUTES_RELEASES_2026) {
       if (!minutes.releaseDateUs.startsWith(ymKey)) continue;
       events.push({
@@ -386,7 +441,7 @@ export function generateUpcomingEvents(baseDate: Date = new Date()): EconomicEve
       });
     }
 
-    // 13. ミシガン大学消費者態度指数 (第2金曜 米国10:00 AM)
+    // 15. ミシガン大学消費者態度指数 (第2金曜 米国10:00 AM)
     const michDate = new Date(y, m, 8);
     while (michDate.getDay() !== 5) {
       michDate.setDate(michDate.getDate() + 1);
