@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T19:51:40.420Z",
+  "updatedAt": "2026-12-22T20:06:33.657Z",
   "indicators": {
     "DEXJPUS": {
       "seriesId": "DEXJPUS",
@@ -35970,9 +35970,9 @@
   "news": [
     {
       "id": "cnbc-market-0",
-      "date": "2026-12-21",
-      "title": "【NY市場速報】安全性に関する議論が激化する中、Anthropic と OpenAI が新モデルを発表",
-      "summary": "Anthropicが先週発表した新たな安全策に対する反発に直面している中で、大手AI研究所からの新モデルが登場した。",
+      "date": "2026-12-22",
+      "title": "【NY市場速報】Nvidiaの信用格付け、輸出違反の可能性と経営陣の監督不足を理由にS&Pにより引き下げ",
+      "summary": "エヌビディアの財務ファンダメンタルズは引き続き好調だが、「輸出規制違反の可能性や進行中の調査が信用の下振れリスクをもたらしている」とＳ＆Ｐは述べた。",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -35981,30 +35981,30 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+      "link": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
       "badge": "AIテック動向"
     },
     {
       "id": "cnbc-market-1",
-      "date": "2026-12-21",
-      "title": "【NY市場速報】Nvidia CEO のジェンスン・フアン氏は、信頼を取り戻すために「たゆまぬ努力」をすると誓います。",
-      "summary": "ジェンスン・フアン氏は、NVIDIA の従業員に「信頼を取り戻すためにたゆまぬ努力をしていきます」と語ります。",
+      "date": "2026-12-22",
+      "title": "【NY市場速報】トランプ大統領、スペースX株の贈与を宣伝。",
+      "summary": "ここでは、トランプ口座と529の大学貯蓄プラン、そして年末のプレゼント用の保管口座を比較する方法を紹介します。",
       "points": [
-        "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
-        "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
-        "【市場の反応】半導体・ハイテク大手銘柄ごとの株価ボラティリティと業績選別"
+        "【市場動向】ウォール街における最新の市場センチメントと価格変動",
+        "【背景要因】マクロ経済動向および主要セクターの需給バランス",
+        "【市場への影響】投資家のリスク姿勢や今後の資産価格への波及"
       ],
       "source": "CNBC US Market",
-      "category": "growth",
+      "category": "market",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html",
-      "badge": "AIテック動向"
+      "link": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html",
+      "badge": "NY市場速報"
     },
     {
       "id": "cnbc-market-2",
-      "date": "2026-12-21",
-      "title": "【NY市場速報】10年国債利回りは5％に回復。",
-      "summary": "投資家が重要なインフレ指標と休日短縮営業週間を見据えたため、月曜日の米国債利回りは再び上昇した。",
+      "date": "2026-12-22",
+      "title": "【NY市場速報】論説: AIチップ輸出法案の脅威は中国の報復を引き起こす可能性が最も高い",
+      "summary": "議会はチップの輸出規制を強化する法案を可決した。",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -36013,7 +36013,7 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
+      "link": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html",
       "badge": "AIテック動向"
     },
     {
