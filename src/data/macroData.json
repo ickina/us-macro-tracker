@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:58:46.917Z",
+  "updatedAt": "2026-12-24T19:27:55.392Z",
   "indicators": {
     "DEXJPUS": {
       "seriesId": "DEXJPUS",
@@ -11335,10 +11335,6 @@
       "seriesId": "BAMLH0A0HYM2",
       "observations": [
         {
-          "date": "2025-10-31",
-          "value": "2.94"
-        },
-        {
           "date": "2025-11-03",
           "value": "3.04"
         },
@@ -12533,6 +12529,10 @@
         {
           "date": "2026-12-22",
           "value": "3.58"
+        },
+        {
+          "date": "2026-12-23",
+          "value": "3.55"
         }
       ]
     },
@@ -17390,10 +17390,6 @@
       "seriesId": "ICSA",
       "observations": [
         {
-          "date": "2021-12-25",
-          "value": "217000"
-        },
-        {
           "date": "2022-01-01",
           "value": "229000"
         },
@@ -18428,16 +18424,16 @@
         {
           "date": "2026-12-12",
           "value": "181000"
+        },
+        {
+          "date": "2026-12-19",
+          "value": "181000"
         }
       ]
     },
     "CCSA": {
       "seriesId": "CCSA",
       "observations": [
-        {
-          "date": "2021-12-18",
-          "value": "1628000"
-        },
         {
           "date": "2021-12-25",
           "value": "1703000"
@@ -19472,7 +19468,11 @@
         },
         {
           "date": "2026-12-05",
-          "value": "1683000"
+          "value": "1671000"
+        },
+        {
+          "date": "2026-12-12",
+          "value": "1652000"
         }
       ]
     },
@@ -21170,10 +21170,6 @@
       "seriesId": "NASDAQCOM",
       "observations": [
         {
-          "date": "2025-10-14",
-          "value": "22521.7"
-        },
-        {
           "date": "2025-10-15",
           "value": "22670.08"
         },
@@ -22368,6 +22364,10 @@
         {
           "date": "2026-12-22",
           "value": "24745.98"
+        },
+        {
+          "date": "2026-12-23",
+          "value": "25028.96"
         }
       ]
     },
@@ -23580,10 +23580,6 @@
       "seriesId": "VIXCLS",
       "observations": [
         {
-          "date": "2025-10-24",
-          "value": "16.37"
-        },
-        {
           "date": "2025-10-27",
           "value": "15.79"
         },
@@ -24778,16 +24774,16 @@
         {
           "date": "2026-12-22",
           "value": "17.35"
+        },
+        {
+          "date": "2026-12-23",
+          "value": "15.68"
         }
       ]
     },
     "NIKKEI225": {
       "seriesId": "NIKKEI225",
       "observations": [
-        {
-          "date": "2025-09-30",
-          "value": "44932.63"
-        },
         {
           "date": "2025-10-01",
           "value": "44550.85"
@@ -25983,6 +25979,10 @@
         {
           "date": "2026-12-23",
           "value": "60196.63"
+        },
+        {
+          "date": "2026-12-24",
+          "value": "60615.39"
         }
       ]
     },
@@ -28400,10 +28400,6 @@
       "seriesId": "NASDAQXAU",
       "observations": [
         {
-          "date": "2025-10-14",
-          "value": "307.11"
-        },
-        {
           "date": "2025-10-15",
           "value": "318.47"
         },
@@ -29598,6 +29594,10 @@
         {
           "date": "2026-12-22",
           "value": "307.18"
+        },
+        {
+          "date": "2026-12-23",
+          "value": "312.27"
         }
       ]
     },
@@ -35970,9 +35970,9 @@
   "news": [
     {
       "id": "cnbc-market-0",
-      "date": "2026-12-22",
-      "title": "【NY市場速報】Nvidiaの信用格付け、輸出違反の可能性と経営陣の監督不足を理由にS&Pにより引き下げ",
-      "summary": "エヌビディアの財務ファンダメンタルズは引き続き好調だが、「輸出規制違反の可能性や進行中の調査が信用の下振れリスクをもたらしている」とＳ＆Ｐは述べた。",
+      "date": "2026-12-24",
+      "title": "【NY市場速報】Airbnbの初期投資家リック・ハイツマン氏は、兵器化されたAIが2027年にサイバーセキュリティを最重要課題にすると語る",
+      "summary": "FirstMark Capital の創設者でパートナーのリック・ハイツマン氏は、AI を活用した攻撃が急速に増加しているため、サイバーセキュリティ関連の企業に積極的に投資していると述べています。",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -35981,30 +35981,14 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
+      "link": "https://www.cnbc.com/2026/12/24/christmas-movies-long-term-disability-insurance.html",
       "badge": "AIテック動向"
     },
     {
       "id": "cnbc-market-1",
-      "date": "2026-12-22",
-      "title": "【NY市場速報】トランプ大統領、スペースX株の贈与を宣伝。",
-      "summary": "ここでは、トランプ口座と529の大学貯蓄プラン、そして年末のプレゼント用の保管口座を比較する方法を紹介します。",
-      "points": [
-        "【市場動向】ウォール街における最新の市場センチメントと価格変動",
-        "【背景要因】マクロ経済動向および主要セクターの需給バランス",
-        "【市場への影響】投資家のリスク姿勢や今後の資産価格への波及"
-      ],
-      "source": "CNBC US Market",
-      "category": "market",
-      "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html",
-      "badge": "NY市場速報"
-    },
-    {
-      "id": "cnbc-market-2",
-      "date": "2026-12-22",
-      "title": "【NY市場速報】論説: AIチップ輸出法案の脅威は中国の報復を引き起こす可能性が最も高い",
-      "summary": "議会はチップの輸出規制を強化する法案を可決した。",
+      "date": "2026-12-24",
+      "title": "【NY市場速報】共和党はトランプ政権下の経済への信頼を失いつつあることが調査で判明",
+      "summary": "コンファレンス・ボードは、共和党の消費者信頼感が12月に大幅に低下したことを明らかにした。 ",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -36013,7 +35997,23 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html",
+      "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+      "badge": "AIテック動向"
+    },
+    {
+      "id": "cnbc-market-2",
+      "date": "2026-12-23",
+      "title": "【NY市場速報】Altimeterのガースナー氏は、株価が「無視するには安すぎる」ことを受けて、NvidiaとCoreWeaveの買収に戻った",
+      "summary": "ブラッド・ガースナー氏は、5月に自社のAI増強へのエクスポージャーを引き下げた後、エヌビディアとコアウィーブの急落で株価が安くなったと述べた。",
+      "points": [
+        "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
+        "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
+        "【市場の反応】半導体・ハイテク大手銘柄ごとの株価ボラティリティと業績選別"
+      ],
+      "source": "CNBC US Market",
+      "category": "growth",
+      "impact": "High",
+      "link": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
       "badge": "AIテック動向"
     },
     {
