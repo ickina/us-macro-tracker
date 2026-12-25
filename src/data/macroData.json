@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T19:14:58.981Z",
+  "updatedAt": "2026-12-25T19:30:55.404Z",
   "indicators": {
     "DEXJPUS": {
       "seriesId": "DEXJPUS",
@@ -35970,6 +35970,22 @@
   "news": [
     {
       "id": "cnbc-market-0",
+      "date": "2026-12-25",
+      "title": "【NY市場速報】AIによるサイバー攻撃は加速しています。",
+      "summary": "人工知能はサイバーセキュリティ専門家にとって状況を変えていますが、ハッカーは依然として慣れ親しんだ侵入戦術を使用しています。",
+      "points": [
+        "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
+        "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
+        "【市場の反応】半導体・ハイテク大手銘柄ごとの株価ボラティリティと業績選別"
+      ],
+      "source": "CNBC US Market",
+      "category": "growth",
+      "impact": "High",
+      "link": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+      "badge": "AIテック動向"
+    },
+    {
+      "id": "cnbc-market-1",
       "date": "2026-12-24",
       "title": "【NY市場速報】Airbnbの初期投資家リック・ハイツマン氏は、兵器化されたAIが2027年のサイバーセキュリティの最大の課題になると語る",
       "summary": "FirstMark Capital の創設者でパートナーの Rick Heitzmann 氏は、AI による攻撃が急速に増加しているため、サイバーセキュリティ関連の企業に積極的に投資していると述べています。",
@@ -35981,11 +35997,11 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/24/christmas-movies-long-term-disability-insurance.html",
+      "link": "https://www.cnbc.com/2026/12/24/frankenmuth-michigan-christmas-tourism.html",
       "badge": "AIテック動向"
     },
     {
-      "id": "cnbc-market-1",
+      "id": "cnbc-market-2",
       "date": "2026-12-24",
       "title": "【NY市場速報】共和党はトランプ政権下の経済への信頼を失いつつあることが調査で判明",
       "summary": "コンファレンス・ボードは、共和党の消費者信頼感が12月に大幅に低下したことを明らかにした。 ",
@@ -35998,22 +36014,6 @@
       "category": "growth",
       "impact": "High",
       "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
-      "badge": "AIテック動向"
-    },
-    {
-      "id": "cnbc-market-2",
-      "date": "2026-12-23",
-      "title": "【NY市場速報】Altimeterのガースナー氏は、株価が「無視するには安すぎる」ことを受けて、NvidiaとCoreWeaveの買収に戻った",
-      "summary": "ブラッド・ガースナー氏は、5月に自社のAI増強へのエクスポージャーを引き下げた後、エヌビディアとコアウィーブの急落で株価が安くなったと述べた。",
-      "points": [
-        "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
-        "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
-        "【市場の反応】半導体・ハイテク大手銘柄ごとの株価ボラティリティと業績選別"
-      ],
-      "source": "CNBC US Market",
-      "category": "growth",
-      "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
       "badge": "AIテック動向"
     },
     {
