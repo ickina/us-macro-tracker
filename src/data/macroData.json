@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T02:04:52.049Z",
+  "updatedAt": "2026-12-27T18:23:59.711Z",
   "indicators": {
     "DEXJPUS": {
       "seriesId": "DEXJPUS",
@@ -35970,22 +35970,6 @@
   "news": [
     {
       "id": "cnbc-market-0",
-      "date": "2026-12-26",
-      "title": "【NY市場速報】マイアミの中央銀行とUBSに対するAI攻撃?",
-      "summary": "Syz Groupの2027年の10の市場シナリオには、中央銀行のサイバー攻撃、UBSのマイアミへの移転、減量薬による加工食品需要の削減などが含まれる",
-      "points": [
-        "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
-        "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
-        "【市場の反応】半導体・ハイテク大手銘柄ごとの株価ボラティリティと業績選別"
-      ],
-      "source": "CNBC US Market",
-      "category": "growth",
-      "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
-      "badge": "AIテック動向"
-    },
-    {
-      "id": "cnbc-market-1",
       "date": "2026-12-24",
       "title": "【NY市場速報】各州は休止期間後に家庭用エネルギーのリベートを開始 - 一部の消費者は14,000ドル以上を受け取る可能性がある",
       "summary": "エネルギー省は、トランプ政権発足後の延期を経て、7月以降、多くの州を対象とした家庭用エネルギーリベートプログラムを承認している。",
@@ -36001,10 +35985,10 @@
       "badge": "原油・エネルギー"
     },
     {
-      "id": "cnbc-market-2",
-      "date": "2026-12-24",
-      "title": "【NY市場速報】共和党はトランプ政権下の経済への信頼を失いつつあることが調査で判明",
-      "summary": "コンファレンス・ボードは、共和党の消費者信頼感が12月に大幅に低下したことを明らかにした。 ",
+      "id": "cnbc-market-1",
+      "date": "2026-12-25",
+      "title": "【NY市場速報】テクノロジー企業 CEO の面接での重要なヒント: AI の間違いをどのように発見したかを説明できるように準備しておいてください",
+      "summary": "AIの間違いを発見し、あいまいさを処理し、継続的に学習することで、求職者を際立たせることができる、と採用担当者らは言う。",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -36013,7 +35997,23 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+      "link": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+      "badge": "AIテック動向"
+    },
+    {
+      "id": "cnbc-market-2",
+      "date": "2026-12-24",
+      "title": "【NY市場速報】サンタクロースの集会への期待とチップ輸出への懸念が衝突する。",
+      "summary": "テクノロジー以外の機会を模索し続ける中、ウォール街はサンタが年末の集会を開催してくれることを期待している。",
+      "points": [
+        "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
+        "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
+        "【市場の反応】半導体・ハイテク大手銘柄ごとの株価ボラティリティと業績選別"
+      ],
+      "source": "CNBC US Market",
+      "category": "growth",
+      "impact": "High",
+      "link": "https://www.cnbc.com/2026/12/24/frankenmuth-michigan-christmas-tourism.html",
       "badge": "AIテック動向"
     },
     {
