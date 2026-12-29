@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T04:30:37.712Z",
+  "updatedAt": "2026-12-29T20:40:50.728Z",
   "indicators": {
     "DEXJPUS": {
       "seriesId": "DEXJPUS",
@@ -11335,10 +11335,6 @@
       "seriesId": "BAMLH0A0HYM2",
       "observations": [
         {
-          "date": "2025-11-04",
-          "value": "3.13"
-        },
-        {
           "date": "2025-11-05",
           "value": "3.05"
         },
@@ -12533,6 +12529,10 @@
         {
           "date": "2026-12-24",
           "value": "3.53"
+        },
+        {
+          "date": "2026-12-28",
+          "value": "3.52"
         }
       ]
     },
@@ -19965,10 +19965,6 @@
       "seriesId": "SP500",
       "observations": [
         {
-          "date": "2025-10-16",
-          "value": "6629.07"
-        },
-        {
           "date": "2025-10-17",
           "value": "6664.01"
         },
@@ -21163,16 +21159,16 @@
         {
           "date": "2026-12-24",
           "value": "7430.93"
+        },
+        {
+          "date": "2026-12-28",
+          "value": "7418.97"
         }
       ]
     },
     "NASDAQCOM": {
       "seriesId": "NASDAQCOM",
       "observations": [
-        {
-          "date": "2025-10-16",
-          "value": "22562.54"
-        },
         {
           "date": "2025-10-17",
           "value": "22679.97"
@@ -22368,6 +22364,10 @@
         {
           "date": "2026-12-24",
           "value": "25187.15"
+        },
+        {
+          "date": "2026-12-28",
+          "value": "25090.63"
         }
       ]
     },
@@ -23580,10 +23580,6 @@
       "seriesId": "VIXCLS",
       "observations": [
         {
-          "date": "2025-10-28",
-          "value": "16.42"
-        },
-        {
           "date": "2025-10-29",
           "value": "16.92"
         },
@@ -24778,16 +24774,16 @@
         {
           "date": "2026-12-24",
           "value": "14.82"
+        },
+        {
+          "date": "2026-12-28",
+          "value": "15.43"
         }
       ]
     },
     "NIKKEI225": {
       "seriesId": "NIKKEI225",
       "observations": [
-        {
-          "date": "2025-10-03",
-          "value": "45769.5"
-        },
         {
           "date": "2025-10-06",
           "value": "47944.76"
@@ -25983,6 +25979,10 @@
         {
           "date": "2026-12-28",
           "value": "59947.27"
+        },
+        {
+          "date": "2026-12-29",
+          "value": "60755.81"
         }
       ]
     },
@@ -28400,10 +28400,6 @@
       "seriesId": "NASDAQXAU",
       "observations": [
         {
-          "date": "2025-10-16",
-          "value": "329.32"
-        },
-        {
           "date": "2025-10-17",
           "value": "306.01"
         },
@@ -29598,6 +29594,10 @@
         {
           "date": "2026-12-24",
           "value": "313.24"
+        },
+        {
+          "date": "2026-12-28",
+          "value": "310.22"
         }
       ]
     },
@@ -35971,8 +35971,24 @@
     {
       "id": "cnbc-market-0",
       "date": "2026-12-29",
-      "title": "【NY市場速報】米国のチップ制限強化で米中の貿易停戦が試される",
-      "summary": "輸出規制法案は、米中間の貿易停戦の６カ月延長を受けて制定された。",
+      "title": "【NY市場速報】下院民主党、2月にマスク氏、アモデイ氏、アルトマン氏、ザッカーバーグ氏を証言に呼び出す",
+      "summary": "次期下院エネルギー・商業委員長のフランク・パローン氏（民主党、ニュージャージー州）は火曜日、フロンティアAIの主要CEOが2月に委員会で証言すると発表した。",
+      "points": [
+        "【原油価格動向】地政学リスクや需給バランスの変化を受けたエネルギー価格の急変動",
+        "【インフレへの影響】ガソリン・物流コスト上昇に伴う物価粘着性と金融引き締め懸念",
+        "【株式市場への波及】エネルギー株と一般消費財・ハイテク株の間での資金シフト"
+      ],
+      "source": "CNBC US Market",
+      "category": "growth",
+      "impact": "High",
+      "link": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+      "badge": "原油・エネルギー"
+    },
+    {
+      "id": "cnbc-market-1",
+      "date": "2026-12-29",
+      "title": "【NY市場速報】企業内部関係者が信託を利用して贈与税を回避し、少なくとも1,780億ドルを相続人に渡していたことが調査で判明",
+      "summary": "贈与者留保年金信託を利用すると、投資家は贈与税をほとんどまたはまったく負担せずに株式利益を相続人に渡すことができます。",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -35981,11 +35997,11 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
+      "link": "https://www.cnbc.com/2026/12/29/savers-match-2027-eligibility.html",
       "badge": "AIテック動向"
     },
     {
-      "id": "cnbc-market-1",
+      "id": "cnbc-market-2",
       "date": "2026-12-28",
       "title": "【NY市場速報】住宅市場は依然として苦戦しているが、価格は上昇し続けている。",
       "summary": "住宅販売は減少し、住宅ローン需要は弱まり、住宅ローン金利は上昇している。",
@@ -35997,24 +36013,8 @@
       "source": "CNBC US Market",
       "category": "inflation",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "link": "https://www.cnbc.com/2026/12/28/when-to-reduce-401k-contributions.html",
       "badge": "金利・インフレ"
-    },
-    {
-      "id": "cnbc-market-2",
-      "date": "2026-12-28",
-      "title": "【NY市場速報】トランプ大統領はカナダの自動車と自動車部品に対する関税を1月1日に50％に引き上げる可能性がある",
-      "summary": "ドナルド・トランプ大統領は、両国間の通商交渉に進展がない中、8月に真実ソーシャルへの投稿で1月1日の期限を発表した。",
-      "points": [
-        "【市場動向】ウォール街における最新の市場センチメントと価格変動",
-        "【背景要因】マクロ経済動向および主要セクターの需給バランス",
-        "【市場への影響】投資家のリスク姿勢や今後の資産価格への波及"
-      ],
-      "source": "CNBC US Market",
-      "category": "market",
-      "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
-      "badge": "NY市場速報"
     },
     {
       "id": "frb-press-0",
