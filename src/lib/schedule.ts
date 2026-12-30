@@ -82,7 +82,7 @@ const OFFICIAL_SCHEDULE_OVERRIDES: Record<string, ScheduleOverrides> = {
     retail: '2026-12-16', // 11月分小売売上高 (Census公式: 12/16 22:30 JST)
     housing: '2026-12-17', // 11月分住宅着工・建設許可 (Census公式)
     phillyFed: '2026-12-17', // 12月分フィラデルフィア連銀製造業景気指数
-    weeklyClaims: ['2026-12-03', '2026-12-10', '2026-12-17', '2026-12-24', '2026-12-31'],
+    weeklyClaims: ['2026-12-03', '2026-12-10', '2026-12-17', '2026-12-23', '2026-12-31'], // DOL公式: クリスマス週は水曜公表
     gdp: '2026-12-23',    // Q3 GDP確定値 (BEA公式: 12/23 22:30 JST)
     pce: '2026-12-23',    // 11月分PCE (BEA公式: 12/23 22:30 JST)
     trade: { date: '2026-12-08', period: '10月分' } // BEA/Census公式: 12/8 22:30 JST

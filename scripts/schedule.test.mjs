@@ -127,6 +127,8 @@ test('adds the Philadelphia Fed survey and one combined weekly claims card', () 
   assert.equal(claims.category, 'employment');
   assert.match(claims.title, /新規・継続/);
   assert.equal(decemberClaims.length, 5);
+  assert.ok(decemberClaims.some(event => event.date === '2026-12-23' && event.timeJST === '22:30'));
+  assert.ok(!decemberClaims.some(event => event.date === '2026-12-24'));
 });
 
 test('moves the Thanksgiving-week claims release to Wednesday', () => {
