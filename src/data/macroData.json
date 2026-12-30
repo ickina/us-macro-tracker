@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:57:14.260Z",
+  "updatedAt": "2026-12-30T20:07:07.685Z",
   "indicators": {
     "DEXJPUS": {
       "seriesId": "DEXJPUS",
@@ -11335,10 +11335,6 @@
       "seriesId": "BAMLH0A0HYM2",
       "observations": [
         {
-          "date": "2025-11-05",
-          "value": "3.05"
-        },
-        {
           "date": "2025-11-06",
           "value": "3.13"
         },
@@ -12533,6 +12529,10 @@
         {
           "date": "2026-12-28",
           "value": "3.52"
+        },
+        {
+          "date": "2026-12-29",
+          "value": "3.51"
         }
       ]
     },
@@ -23580,10 +23580,6 @@
       "seriesId": "VIXCLS",
       "observations": [
         {
-          "date": "2025-10-29",
-          "value": "16.92"
-        },
-        {
           "date": "2025-10-30",
           "value": "16.91"
         },
@@ -24778,16 +24774,16 @@
         {
           "date": "2026-12-28",
           "value": "15.43"
+        },
+        {
+          "date": "2026-12-29",
+          "value": "15.55"
         }
       ]
     },
     "NIKKEI225": {
       "seriesId": "NIKKEI225",
       "observations": [
-        {
-          "date": "2025-10-06",
-          "value": "47944.76"
-        },
         {
           "date": "2025-10-07",
           "value": "47950.88"
@@ -25983,6 +25979,10 @@
         {
           "date": "2026-12-29",
           "value": "60755.81"
+        },
+        {
+          "date": "2026-12-30",
+          "value": "61060.46"
         }
       ]
     },
@@ -29605,22 +29605,6 @@
       "seriesId": "DCOILWTICO",
       "observations": [
         {
-          "date": "2025-10-10",
-          "value": "59.75"
-        },
-        {
-          "date": "2025-10-14",
-          "value": "59.52"
-        },
-        {
-          "date": "2025-10-15",
-          "value": "59.08"
-        },
-        {
-          "date": "2025-10-16",
-          "value": "58.29"
-        },
-        {
           "date": "2025-10-17",
           "value": "58.3"
         },
@@ -30803,28 +30787,28 @@
         {
           "date": "2026-12-22",
           "value": "86.64"
+        },
+        {
+          "date": "2026-12-23",
+          "value": "84.02"
+        },
+        {
+          "date": "2026-12-24",
+          "value": "83.18"
+        },
+        {
+          "date": "2026-12-28",
+          "value": "82.42"
+        },
+        {
+          "date": "2026-12-29",
+          "value": "80.9"
         }
       ]
     },
     "DHHNGSP": {
       "seriesId": "DHHNGSP",
       "observations": [
-        {
-          "date": "2025-10-08",
-          "value": "3.35"
-        },
-        {
-          "date": "2025-10-09",
-          "value": "3.25"
-        },
-        {
-          "date": "2025-10-10",
-          "value": "2.9"
-        },
-        {
-          "date": "2025-10-13",
-          "value": "2.9"
-        },
         {
           "date": "2025-10-14",
           "value": "2.83"
@@ -32008,6 +31992,22 @@
         {
           "date": "2026-12-22",
           "value": "2.7"
+        },
+        {
+          "date": "2026-12-23",
+          "value": "3"
+        },
+        {
+          "date": "2026-12-24",
+          "value": "2.99"
+        },
+        {
+          "date": "2026-12-28",
+          "value": "2.7"
+        },
+        {
+          "date": "2026-12-29",
+          "value": "2.62"
         }
       ]
     },
@@ -35971,24 +35971,24 @@
     {
       "id": "cnbc-market-0",
       "date": "2026-12-30",
-      "title": "【NY市場速報】OracleはOpenAIチップのためにBroadcomから最大157億ドルを調達する予定であると報告書は述べている",
-      "summary": "Oracleがチップを購入し、OpenAIにリースする可能性があるとThe Informationは報じた。",
+      "title": "【NY市場速報】議事録によると、FRB当局者らはさらなる利上げが予想されており、一部にはより大きな動きに前向きな姿勢もある",
+      "summary": "米連邦準備制度理事会（FRB）は水曜日、12月8日と9日の会合の議事録を発表した。",
       "points": [
-        "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
-        "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
-        "【市場の反応】半導体・ハイテク大手銘柄ごとの株価ボラティリティと業績選別"
+        "【長期金利の反応】米国債利回りの高止まりと為替相場（ドル高・ドル安）への直接的影響",
+        "【FRB政策見通し】経済指標を受けた金融政策（利下げ・利上げ）の市場織り込み",
+        "【バリュエーション】借入コストの上昇が株式市場全体の株価収益率（PER）に与える下押し圧力"
       ],
       "source": "CNBC US Market",
-      "category": "growth",
+      "category": "inflation",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-      "badge": "AIテック動向"
+      "link": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
+      "badge": "金利・インフレ"
     },
     {
       "id": "cnbc-market-1",
-      "date": "2026-12-29",
-      "title": "【NY市場速報】企業内部関係者が信託を利用して贈与税を回避し、少なくとも1,780億ドルを相続人に渡していたことが調査で判明",
-      "summary": "贈与者留保年金信託を利用すると、投資家は贈与税をほとんどまたはまったく負担せずに株式利益を相続人に渡すことができます。",
+      "date": "2026-12-30",
+      "title": "【NY市場速報】Googleは、Geminiのハッキングは重大なものだったと述べている。",
+      "summary": "ジェミニ モデルに関連するハッキングを公開する際、アルファベットは SEC の道を選択しました。",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -35997,14 +35997,14 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/29/blackstones-global-co-head-of-real-estate-on-what-hes-buying-now.html",
+      "link": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
       "badge": "AIテック動向"
     },
     {
       "id": "cnbc-market-2",
       "date": "2026-12-30",
-      "title": "【NY市場速報】下院民主党、2月にマスク氏、アモデイ氏、アルトマン氏、ザッカーバーグ氏を証言に呼び出す",
-      "summary": "次期下院エネルギー・商業委員長のフランク・パローネ氏（民主党、ニュージャージー州）は火曜日、フロンティアAIの主要CEOが2月に彼の委員会で証言すると発表した。",
+      "title": "【NY市場速報】トランプ大統領はキューバの政権交代を促すためにベネズエラの石油をどのように利用しているか",
+      "summary": "クプラーのデータによると、今年のハバナの原油輸入量は、3月にハバナに輸入された一部のロシアからの供給を除いて大幅に減少している。",
       "points": [
         "【原油価格動向】地政学リスクや需給バランスの変化を受けたエネルギー価格の急変動",
         "【インフレへの影響】ガソリン・物流コスト上昇に伴う物価粘着性と金融引き締め懸念",
@@ -36013,11 +36013,27 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+      "link": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
       "badge": "原油・エネルギー"
     },
     {
       "id": "frb-press-0",
+      "date": "2026-12-30",
+      "title": "【FOMC議事要旨】連邦公開市場委員会 議事要旨の公表",
+      "summary": "前回のFOMC会合における政策金利判断の議論詳細が公表されました。インフレ見通しや労働市場の評価、金融引き締めの継続期間に関する連銀幹部の議論が記録されています。",
+      "points": [
+        "【議論内容】金融政策運営方針と参加者ごとの景気・物価認識の詳細",
+        "【インフレ警戒】エネルギー価格やサービスインフレに対する政策委員の評価",
+        "【先行きの舵取り】経済指標に応じた今後の金利調整スタンス"
+      ],
+      "source": "Federal Reserve Board (FRB)",
+      "category": "policy",
+      "impact": "High",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "badge": "金融政策速報"
+    },
+    {
+      "id": "frb-press-1",
       "date": "2026-12-09",
       "title": "【FOMC速報】FRB政策金利発表＆パウエル議長記者会見",
       "summary": "FOMC（連邦公開市場委員会）は政策金利（FF金利）の誘導目標方針を公表しました。物価安定と雇用の最大化に向けた政策スタンスが示されています。",
@@ -36033,7 +36049,7 @@
       "badge": "金融政策速報"
     },
     {
-      "id": "frb-press-1",
+      "id": "frb-press-2",
       "date": "2026-12-09",
       "title": "【経済・金利見通し】FOMC参加者による最新予測（SEP / ドットチャート）",
       "summary": "FOMC参加者による実質GDP成長率、失業率、PCEインフレ率、および将来の政策金利予測（ドットプロット）が公表されました。",
@@ -36049,7 +36065,7 @@
       "badge": "金融政策速報"
     },
     {
-      "id": "frb-press-2",
+      "id": "frb-press-3",
       "date": "2026-11-24",
       "title": "【FRB議事録】連銀公定歩合会合 議事録の公表",
       "summary": "各地区連銀総裁からの公定歩合（割引率）要請と理事会での審議結果が公表されました。地域経済の温度差や信用状況が反映されています。",
@@ -36065,7 +36081,7 @@
       "badge": "金融政策速報"
     },
     {
-      "id": "frb-press-3",
+      "id": "frb-press-4",
       "date": "2026-11-18",
       "title": "【FOMC議事要旨】連邦公開市場委員会 議事要旨の公表",
       "summary": "前回のFOMC会合における政策金利判断の議論詳細が公表されました。インフレ見通しや労働市場の評価、金融引き締めの継続期間に関する連銀幹部の議論が記録されています。",
@@ -36081,7 +36097,7 @@
       "badge": "金融政策速報"
     },
     {
-      "id": "frb-press-4",
+      "id": "frb-press-5",
       "date": "2026-11-12",
       "title": "【FRB発表】Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
       "summary": "米連邦準備制度理事会（FRB）による金融政策・声明文の公式発表です。",
@@ -36094,22 +36110,6 @@
       "category": "policy",
       "impact": "High",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
-      "badge": "金融政策速報"
-    },
-    {
-      "id": "frb-press-5",
-      "date": "2026-10-28",
-      "title": "【FOMC速報】FRB政策金利発表＆パウエル議長記者会見",
-      "summary": "FOMC（連邦公開市場委員会）は政策金利（FF金利）の誘導目標方針を公表しました。物価安定と雇用の最大化に向けた政策スタンスが示されています。",
-      "points": [
-        "【金利方針】政策金利誘導目標の決定と声明文の公表",
-        "【経済評価】足元のインフレ動向・雇用情勢に関するFRBの公式見解",
-        "【今後の見通し】経済指標次第での柔軟な金融引き締め・緩和スタンス"
-      ],
-      "source": "Federal Reserve Board (FRB)",
-      "category": "policy",
-      "impact": "High",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
       "badge": "金融政策速報"
     }
   ]
