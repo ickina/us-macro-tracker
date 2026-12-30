@@ -86,6 +86,14 @@ test('matches the audited December inflation, consumption, trade, and GDP releas
   assert.equal(gdp.timeJST, '22:30');
 });
 
+test('uses official January release dates when viewed from December', () => {
+  for (const [id, day] of [['nfp', '08'], ['cpi', '13'], ['ppi', '14'], ['retail', '15']]) {
+    const event = eventById(`${id}-2027-0`);
+    assert.equal(event?.date, `2027-01-${day}`);
+    assert.equal(event.timeJST, '22:30');
+  }
+});
+
 test('marks elapsed same-day releases as completed and keeps upcoming releases first', () => {
   const decision = eventById('fomc-2026-11');
   const cpi = eventById('cpi-2026-11');

@@ -9,7 +9,7 @@
     "test:stories": "node --test scripts/attention-stories.test.mjs",
     "test:schedule": "node --test scripts/schedule.test.mjs",
     "test:markets": "node --test scripts/market-chart-deck.test.mjs",
-    "build": "node scripts/fetch-macro-data.mjs && npm run test:stories && npm run test:schedule && npm run test:markets && next build",
+    "build": "npm run test:stories && npm run test:schedule && npm run test:markets && next build",
     "start": "next start",
     "lint": "eslint"
   },

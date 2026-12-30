@@ -7,6 +7,7 @@ const execFileAsync = promisify(execFile);
 
 const BLS_MONTH_URL = (year, month) =>
   `https://www.bls.gov/schedule/${year}/${String(month).padStart(2, '0')}_sched.htm`;
+const BLS_ICAL_URL = 'https://www.bls.gov/schedule/news_release/bls.ics';
 const BEA_DATES_URL = 'https://apps.bea.gov/API/signup/release_dates.json';
 // The .json route currently returns the calendar page with the machine-readable
 // g_cidrOutput payload embedded in it. The plain .html route omits that payload.
@@ -30,11 +31,28 @@ async function fetchText(url) {
     '--fail',
     '--silent',
     '--show-error',
+    '--retry', '2',
+    '--retry-max-time', '30',
     '--max-time', '20',
     '--user-agent', 'ichi-macro-schedule-audit/1.0',
     url,
   ], { maxBuffer: 2 * 1024 * 1024 });
   return stdout;
+}
+
+function parseBlsCalendar(ical, releaseName, monthKey, isUsDaylightSavingTime) {
+  const entries = ical.replace(/\r?\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1);
+  const month = monthKey.replace('-', '');
+  for (const entry of entries) {
+    if (entry.match(/^SUMMARY:(.+)\r?$/m)?.[1].trim() !== releaseName) continue;
+    const start = entry.match(/^DTSTART;TZID=US-Eastern:(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})\d{2}\r?$/m);
+    if (!start || start[1] + start[2] !== month) continue;
+    const [, year, releaseMonth, day, hour, minute] = start;
+    const date = `${year}-${releaseMonth}-${day}`;
+    const offset = isUsDaylightSavingTime(date) ? '-04:00' : '-05:00';
+    return dateParts(new Date(`${date}T${hour}:${minute}:00${offset}`));
+  }
+  throw new Error(`BLS ${releaseName}: release was not found in the calendar for ${monthKey}`);
 }
 
 function dateParts(date, timeZone = 'Asia/Tokyo') {
@@ -114,52 +132,88 @@ const monthKey = `${year}-${String(month).padStart(2, '0')}`;
 const { generateUpcomingEvents, isUsDaylightSavingTime } = await loadScheduleModule();
 const events = generateUpcomingEvents(new Date(year, month - 1, 15, 12));
 
-const [blsHtml, beaText, censusHtml] = await Promise.all([
-  fetchText(BLS_MONTH_URL(year, month)),
-  fetchText(BEA_DATES_URL),
-  fetchText(CENSUS_CALENDAR_URL),
+async function fetchBlsSchedule() {
+  try {
+    const calendar = await fetchText(BLS_ICAL_URL);
+    return (name) => parseBlsCalendar(calendar, name, monthKey, isUsDaylightSavingTime);
+  } catch (error) {
+    console.warn(`BLS calendar download failed. Trying official monthly page. ${error.message.trim()}`);
+    const html = await fetchText(BLS_MONTH_URL(year, month));
+    return (name) => parseBlsRelease(html, name, year, month, isUsDaylightSavingTime);
+  }
+}
+
+const [bls, beaSource, censusSource] = await Promise.allSettled([
+  fetchBlsSchedule(), fetchText(BEA_DATES_URL), fetchText(CENSUS_CALENDAR_URL),
 ]);
+const discrepancies = [];
+const unavailable = [];
+
+function check(source, verify) {
+  try {
+    verify();
+  } catch (error) {
+    discrepancies.push(`${source}: ${error.message}`);
+    console.error(discrepancies.at(-1));
+  }
+}
+
+function auditSource(name, result, verify) {
+  if (result.status === 'rejected') {
+    unavailable.push(name);
+    console.warn(`::warning::${name} audit unavailable for ${monthKey}. ${result.reason.message.trim().split('\n')[0]}`);
+    return;
+  }
+  check(name, () => verify(result.value));
+}
 
 const blsChecks = [
   ['Employment Situation', '米雇用統計'],
   ['Consumer Price Index', '消費者物価指数'],
   ['Producer Price Index', '生産者物価指数'],
 ];
-for (const [officialName, appTitle] of blsChecks) {
-  assertEvent(
-    events,
-    appTitle,
-    parseBlsRelease(blsHtml, officialName, year, month, isUsDaylightSavingTime),
-    'BLS',
-  );
-}
+auditSource('BLS', bls, (parseRelease) => {
+  for (const [officialName, appTitle] of blsChecks) {
+    check('BLS', () => assertEvent(events, appTitle, parseRelease(officialName), 'BLS'));
+  }
+});
 
-const bea = JSON.parse(beaText);
 const beaChecks = [
   ['U.S. International Trade in Goods and Services', '米貿易収支'],
   ['Gross Domestic Product', '米実質GDP'],
   ['Personal Income and Outlays', '個人消費支出'],
 ];
-for (const [officialName, appTitle] of beaChecks) {
-  const releaseIso = bea[officialName]?.release_dates?.find(value => value.startsWith(monthKey));
-  if (!releaseIso) throw new Error(`BEA ${officialName}: release was not found in ${monthKey}`);
-  assertEvent(events, appTitle, dateParts(new Date(releaseIso)), 'BEA');
-}
+auditSource('BEA', beaSource, (payload) => {
+  const bea = JSON.parse(payload);
+  for (const [officialName, appTitle] of beaChecks) check('BEA', () => {
+    const releaseIso = bea[officialName]?.release_dates?.find(value => value.startsWith(monthKey));
+    if (!releaseIso) throw new Error(`${officialName}: release was not found in ${monthKey}`);
+    assertEvent(events, appTitle, dateParts(new Date(releaseIso)), 'BEA');
+  });
+});
 
-const census = extractCensusCalendar(censusHtml);
 const censusChecks = [
   ['MARTS', '米小売売上高'],
   ['RESCONST', '米住宅着工件数・建設許可件数'],
 ];
-for (const [series, appTitle] of censusChecks) {
-  const nextDate = census[series]?.nextRelDate;
-  if (!nextDate) throw new Error(`Census ${series}: next release date was not found`);
-  const date = parseCensusDate(nextDate);
-  if (!date.startsWith(monthKey)) {
-    console.log(`- ${appTitle}: Census next release is outside ${monthKey}; skipped`);
-    continue;
-  }
-  assertEvent(events, appTitle, { date }, 'Census');
-}
+auditSource('Census', censusSource, (payload) => {
+  const census = extractCensusCalendar(payload);
+  for (const [series, appTitle] of censusChecks) check('Census', () => {
+    const nextDate = census[series]?.nextRelDate;
+    if (!nextDate) throw new Error(`${series}: next release date was not found`);
+    const date = parseCensusDate(nextDate);
+    if (!date.startsWith(monthKey)) {
+      console.log(`- ${appTitle}: Census next release is outside ${monthKey}; skipped`);
+      return;
+    }
+    assertEvent(events, appTitle, { date }, 'Census');
+  });
+});
 
-console.log(`Official schedule audit passed for ${monthKey}.`);
+if (discrepancies.length || unavailable.length === 3) {
+  process.exitCode = 1;
+} else if (unavailable.length) {
+  console.log(`Official schedule audit partial for ${monthKey}. Unavailable: ${unavailable.join(', ')}.`);
+} else {
+  console.log(`Official schedule audit passed for ${monthKey}.`);
+}

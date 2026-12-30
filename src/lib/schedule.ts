@@ -88,6 +88,10 @@ const OFFICIAL_SCHEDULE_OVERRIDES: Record<string, ScheduleOverrides> = {
     trade: { date: '2026-12-08', period: '10月分' } // BEA/Census公式: 12/8 22:30 JST
   },
   '2027-01': {
+    nfp: '2027-01-08', // BLS公式: 元日の翌週
+    cpi: '2027-01-13',
+    ppi: '2027-01-14',
+    retail: '2027-01-15', // Census公式
     housing: '2027-01-20', // 12月分住宅着工・建設許可 (Census公式)
     phillyFed: '2027-01-21',
     weeklyClaims: ['2027-01-07', '2027-01-14', '2027-01-21', '2027-01-28'],
