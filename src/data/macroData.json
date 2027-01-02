@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T02:59:26.989Z",
+  "updatedAt": "2027-01-02T18:54:12.273Z",
   "indicators": {
     "DEXJPUS": {
       "seriesId": "DEXJPUS",
@@ -35970,25 +35970,25 @@
   "news": [
     {
       "id": "cnbc-market-0",
-      "date": "2026-12-30",
-      "title": "【NY市場速報】議事録によると、FRB当局者らはさらなる利上げが予想されており、一部にはより大きな動きに前向きな姿勢もある",
-      "summary": "米連邦準備制度理事会（FRB）は水曜日、12月8日と9日の会合の議事録を発表した。",
+      "date": "2027-01-02",
+      "title": "【NY市場速報】テスラ、第4四半期の納車台数は51万1,000台、2026年は184万台と報告",
+      "summary": "特に中国でEV競争が激化し続ける中、テスラの株価は2022年以来初めて年間下落を記録している。",
       "points": [
-        "【長期金利の反応】米国債利回りの高止まりと為替相場（ドル高・ドル安）への直接的影響",
-        "【FRB政策見通し】経済指標を受けた金融政策（利下げ・利上げ）の市場織り込み",
-        "【バリュエーション】借入コストの上昇が株式市場全体の株価収益率（PER）に与える下押し圧力"
+        "【市場動向】ウォール街における最新の市場センチメントと価格変動",
+        "【背景要因】マクロ経済動向および主要セクターの需給バランス",
+        "【市場への影響】投資家のリスク姿勢や今後の資産価格への波及"
       ],
       "source": "CNBC US Market",
-      "category": "inflation",
+      "category": "market",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
-      "badge": "金利・インフレ"
+      "link": "https://www.cnbc.com/2027/01/02/berkshire-beats-sp-500-in-2026-by-biggest-margin-in-four-years.html",
+      "badge": "NY市場速報"
     },
     {
       "id": "cnbc-market-1",
-      "date": "2026-12-30",
-      "title": "【NY市場速報】Googleは、Geminiのハッキングは重大なものだったと述べている。",
-      "summary": "ジェミニ モデルに関連するハッキングを公開する際、アルファベットは SEC の道を選択しました。",
+      "date": "2027-01-02",
+      "title": "【NY市場速報】OpenAI、Anthropic、Google、Meta、その他の AI 企業は、1 月 1 日に発効するニューヨーク州の RAISE 法に基づいて規制されることになります。",
+      "summary": "2025年に可決されるAI安全法であるRAISE法が金曜日に施行された。 ",
       "points": [
         "【テクノロジー動向】AIインフラ投資・データセンター需要と技術開発の進展状況",
         "【巨額CapEx負担】メガテック各社の大規模AI設備投資と短期的な投資回収効率への視線",
@@ -35997,24 +35997,24 @@
       "source": "CNBC US Market",
       "category": "growth",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+      "link": "https://www.cnbc.com/2027/01/02/ai-jobs-industry-experience-domain-experts.html",
       "badge": "AIテック動向"
     },
     {
       "id": "cnbc-market-2",
-      "date": "2026-12-30",
-      "title": "【NY市場速報】トランプ大統領はキューバの政権交代を促すためにベネズエラの石油をどのように利用しているか",
-      "summary": "クプラーのデータによると、今年のハバナの原油輸入量は、3月にハバナに輸入された一部のロシアからの供給を除いて大幅に減少している。",
+      "date": "2026-12-31",
+      "title": "【NY市場速報】2027 年に向かう株式市場について私が間違っていたこと",
+      "summary": "今となっては不機嫌な時期に私が資本を投入するに至った経緯を語るにあたり、若干の自虐行為にふけることをお許しください。",
       "points": [
-        "【原油価格動向】地政学リスクや需給バランスの変化を受けたエネルギー価格の急変動",
-        "【インフレへの影響】ガソリン・物流コスト上昇に伴う物価粘着性と金融引き締め懸念",
-        "【株式市場への波及】エネルギー株と一般消費財・ハイテク株の間での資金シフト"
+        "【市場動向】ウォール街における最新の市場センチメントと価格変動",
+        "【背景要因】マクロ経済動向および主要セクターの需給バランス",
+        "【市場への影響】投資家のリスク姿勢や今後の資産価格への波及"
       ],
       "source": "CNBC US Market",
-      "category": "growth",
+      "category": "market",
       "impact": "High",
-      "link": "https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html",
-      "badge": "原油・エネルギー"
+      "link": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
+      "badge": "NY市場速報"
     },
     {
       "id": "frb-press-0",
